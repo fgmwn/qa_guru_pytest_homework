@@ -9,12 +9,12 @@
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m pytest -s
-python -m pytest --headless
-python -m pytest -s --pause=1
+python -m pytest hw/lesson1 -s
+python -m pytest hw/lesson1 --headless
+python -m pytest hw/lesson1 -s --pause=1
 ```
 
-Из папки hw работает `python -m pytest . -s`: настройки берутся из родительского pytest.ini.
+Из папки hw работает `python -m pytest lesson1 -s`: настройки берутся из родительского pytest.ini.
 
 ## Что применено и где
 
@@ -44,15 +44,15 @@ python -m pytest -s --pause=1
 ## Выборочный запуск и работа с результатами
 
 ```powershell
-python -m pytest -m smoke -s
-python -m pytest -m negative --headless
-python -m pytest -k "logout or wrong" --headless
-python -m pytest hw/test_login.py::TestSuccessfulLogin::test_valid_login -s
-python -m pytest -x --headless
-python -m pytest --maxfail=2 --headless
-python -m pytest --lf --headless
-python -m pytest --setup-show --headless
-python -m pytest --collect-only
+python -m pytest hw/lesson1 -m smoke -s
+python -m pytest hw/lesson1 -m negative --headless
+python -m pytest hw/lesson1 -k "logout or wrong" --headless
+python -m pytest hw/lesson1/test_login.py::TestSuccessfulLogin::test_valid_login -s
+python -m pytest hw/lesson1 -x --headless
+python -m pytest hw/lesson1 --maxfail=2 --headless
+python -m pytest hw/lesson1 --lf --headless
+python -m pytest hw/lesson1 --setup-show --headless
+python -m pytest hw/lesson1 --collect-only
 ```
 
 `--lf` использует кеш предыдущего запуска; если прошлых падений нет, по умолчанию запускает весь набор.
