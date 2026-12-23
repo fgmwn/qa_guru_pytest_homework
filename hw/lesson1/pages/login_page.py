@@ -1,4 +1,6 @@
 import time
+
+import allure
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -20,6 +22,7 @@ class LoginPage:
         self._wait = WebDriverWait(driver, timeout)
         self._pause = pause
 
+    @allure.step("Открыть форму входа")
     def open(self):
         self._driver.get(self.URL)
         time.sleep(self._pause)
@@ -42,16 +45,21 @@ class LoginPage:
         time.sleep(self._pause)
 
     def login(self, login, password):
-        self._fill(self._LOGIN, login)
+        with allure.step("Заполнить логин"):
+            self._fill(self._LOGIN, login)
         print(f"ШАГ: введён логин {login!r}", flush=True)
-        self._fill(self._PASSWORD, password)
+        with allure.step("Заполнить пароль"):
+            self._fill(self._PASSWORD, password)
         print("ШАГ: заполнено поле пароля", flush=True)
-        self._click(self._SUBMIT)
+        with allure.step("Отправить форму входа"):
+            self._click(self._SUBMIT)
         print("ШАГ: нажата кнопка входа", flush=True)
 
+    @allure.step("Прочитать приветствие")
     def get_welcome_message(self):
         return self._wait.until(EC.visibility_of_element_located(self._WELCOME)).text
 
+    @allure.step("Прочитать сообщение об ошибке")
     def get_error_message(self):
         return self._wait.until(EC.visibility_of_element_located(self._ERROR)).text
 
@@ -64,6 +72,7 @@ class LoginPage:
     def is_logout_visible(self):
         return self._driver.find_element(*self._LOGOUT).is_displayed()
 
+    @allure.step("Выйти из аккаунта")
     def logout(self):
         self._click(self._LOGOUT)
         self._wait.until(EC.visibility_of_element_located(self._FORM))
@@ -75,6 +84,7 @@ class LoginPage:
     def get_password_value(self):
         return self._driver.find_element(*self._PASSWORD).get_property("value")
 
+    @allure.step("Обновить страницу")
     def refresh(self):
         self._driver.refresh()
         self._wait.until(EC.visibility_of_element_located(self._FORM))
